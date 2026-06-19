@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quién Quiere Ser Millonario - Edición Parqueadero</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700&display=swap" rel="stylesheet">
+    <link rel="manifest" href="manifest.json">
+</head>
+<body>
+    <div class="game-container">
+        <!-- Main Game Area -->
+        <div id="start-screen" class="screen active">
+            <h1 class="glow-text">Quién Quiere Ser Millonario</h1>
+            <h2>Edición Parqueadero</h2>
+            <button id="btn-start" class="btn-primary">Iniciar Juego</button>
+        </div>
+
+        <div id="game-screen" class="screen">
+            <div class="top-bar">
+                <div class="lifelines">
+                    <button id="btn-5050" class="btn-lifeline">50:50</button>
+                    <button id="btn-call" class="btn-lifeline">📞 Llamar al Admin</button>
+                    <button id="btn-audience" class="btn-lifeline">👥 Público</button>
+                </div>
+                <div class="score-board">
+                    Pregunta: <span id="question-number">1</span>/15<br>
+                    Dinero: $<span id="score">0</span>
+                </div>
+            </div>
+
+            <div class="question-container">
+                <div id="question-topic" class="topic-badge">Tema</div>
+                <p id="question-text">Cargando pregunta...</p>
+            </div>
+
+            <div class="options-container">
+                <button class="btn-option" data-index="0"><span class="opt-letter">A:</span> <span class="opt-text"></span></button>
+                <button class="btn-option" data-index="1"><span class="opt-letter">B:</span> <span class="opt-text"></span></button>
+                <button class="btn-option" data-index="2"><span class="opt-letter">C:</span> <span class="opt-text"></span></button>
+                <button class="btn-option" data-index="3"><span class="opt-letter">D:</span> <span class="opt-text"></span></button>
+            </div>
+        </div>
+
+        <div id="end-screen" class="screen">
+            <h1 id="end-title">¡Fin del Juego!</h1>
+            <p id="end-message"></p>
+            <button id="btn-restart" class="btn-primary">Jugar de Nuevo</button>
+        </div>
+    </div>
+
+    <!-- Explanation Modal -->
+    <div id="explanation-modal" class="modal hidden">
+        <div class="modal-content">
+            <h2 id="explanation-title"></h2>
+            <p id="explanation-text"></p>
+            <button id="btn-next-question" class="btn-primary">Continuar</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('service-worker.js').then(() => {
+                console.log('Service Worker Registered');
+            });
+        }
+    </script>
+</body>
+</html>
